@@ -108,7 +108,7 @@ Pass `Authorization: Bearer <token>` on every request to `/mcp` (and any `/api/*
 
 ```bash
 npm run typecheck   # TypeScript strict check
-npm test            # 14 tests across 5 suites (core guardrails + 4 AI intelligence modules)
+npm test            # 24 tests across 8 suites (core + 4 AI intelligence modules + adversarial/concurrency audit)
 npm run eval        # End-to-end evaluation across all 40 intents in intents.json
 npm run build       # Production Next.js build
 ```
@@ -158,8 +158,37 @@ This repo ships with [Dockerfile](./Dockerfile) and [render.yaml](./render.yaml)
 | `DATABASE_URL` | No | Defaults to `file:./data/twiggy.db`. Set `libsql://...` for Turso. |
 | `DATABASE_AUTH_TOKEN` | Turso only | Auth token for remote LibSQL/Turso DB. |
 | `JWT_SECRET` | Prod | HS256 signing secret for user & eval Bearer tokens. |
-| `GEMINI_API_KEY` | Optional | Auto-enables live LLM mode with `gemini-2.5-flash`. |
+| `GEMINI_API_KEY` | Optional | Auto-enables live LLM mode with `gemini-3.5-flash-lite`. |
 | `GROQ_API_KEY` | Optional | Auto-enables live LLM mode with `llama-3.3-70b-versatile`. |
 | `OPENROUTER_API_KEY` | Optional | Auto-enables live LLM mode via OpenRouter. |
 | `OPENAI_API_KEY` | Optional | Auto-enables live LLM mode with `gpt-4o-mini`. |
 | `LLM_MODEL` / `LLM_BASE_URL` | Optional | Override default model or custom OpenAI-compatible endpoint. |
+
+---
+
+## Feature Status Matrix
+
+| Requirement | Status | Implementation |
+| --- | --- | --- |
+| **M1 · Auth & Profile** | Done | `src/lib/auth.ts`, `/api/auth/*`, `/api/profile`, `POST /api/eval/token` |
+| **M2 · Commerce API** | Done | `src/lib/commerce.ts`, `src/lib/geo.ts`, `/api/restaurants`, `/api/cart`, `/api/orders` |
+| **M3 · Remote MCP (`/mcp`)** | Done | `src/lib/mcp-server.ts`, `src/app/mcp/route.ts` (all 8 required + 6 companion tools) |
+| **M4 · Genie Agent** | Done | `src/lib/agent.ts`, `/api/chat`, `src/components/GenieApp.tsx` |
+| **M5 · Code Guardrails** | Done | `src/lib/guardrails.ts`, `src/lib/injection-guard.ts`, `confirmation_id` lock, `>₹2,000` gate |
+| **M6 · Evals** | Done | `scripts/eval.ts` (`40/40 demo-mcp`, `29/30` completed live Gemini 3.5 Flash-Lite) |
+| **G1 · Streaming Tool Trace** | Done | `src/components/ToolTracePanel.tsx` |
+| **G2 · Preference Memory** | Done | `getUserPreferences()` + "Your Usual" reorder card |
+| **G3 · Live SSE Tracking** | Done | `/api/orders/[id]/stream` + `src/components/LiveOrderCard.tsx` |
+| **Bonus · Voice / Hinglish / Multilingual** | Done | Web Speech API + English/Hinglish/Hindi/Kannada reference resolver |
+| **Bonus · Group Orders** | Done | `/group`, `/group/[code]`, `/api/group/*` (per-member safety + host auth check) |
+| **Bonus · Time/Weather Suggestions** | Done | `src/lib/suggestions.ts`, `/api/suggestions` |
+| **Bonus · 4 AI Intelligence Modules** | Done | NL state, 2-stage recommender, approval-gated substitutions, append-only Safety Shield |
+
+---
+
+## AI Usage Log
+
+- **Coding Assistant (Antigravity):** Used for scaffolding, TypeScript implementation, test authoring, adversarial concurrency auditing, WebP image conversion via `sharp`, UI redesign, and documentation review.
+- **Image Generation (`image-generator`):** Generated the 8 bespoke local cuisine photographs in `public/images/cuisine-*.webp` (optimized from 6.06 MB JPEG → 0.96 MB WebP, −84.2%).
+- **Runtime LLM (`gemini-3.5-flash-lite`):** Powers live Genie tool-calling via Google's OpenAI-compatible Gemini endpoint (`generativelanguage.googleapis.com/v1beta/openai`), strictly sandboxed behind server-side MCP schemas and code-level guardrails.
+- **Verification:** Every code change, concurrency fix (`AUD-01`–`AUD-09`), security check, image URL, eval result, and production build was executed and verified locally (`npm run typecheck`, `npm test`, `npm run eval`, `npm run build`).

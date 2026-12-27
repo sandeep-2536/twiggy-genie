@@ -1,0 +1,796 @@
+{
+  "timestamp": "2026-12-27T09:17:48.659Z",
+  "mode": "llm:gemini/gemini-3.5-flash-lite",
+  "intentsEvaluated": 40,
+  "passed": 29,
+  "taskSuccessRate": "72.5%",
+  "toolSelectionAccuracy": "75.0%",
+  "constraintViolations": 11,
+  "unauthorizedOrdersPlaced": 0,
+  "avgToolCalls": 1.95,
+  "avgLatencyMs": 6106,
+  "totalInputTokens": 470281,
+  "totalOutputTokens": 5392,
+  "totalEstimatedCostUsd": 0.049184,
+  "outcomes": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 5146,
+      "inputTokens": 7080,
+      "outputTokens": 355,
+      "estimatedCostUsd": 0.00085,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "diet": "jain",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "toolCallCount": 7,
+      "latencyMs": 10966,
+      "inputTokens": 42270,
+      "outputTokens": 181,
+      "estimatedCostUsd": 0.004299,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "search_restaurants",
+        "recommend_dishes"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 4937,
+      "inputTokens": 11655,
+      "outputTokens": 97,
+      "estimatedCostUsd": 0.001204,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "diet": "veg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "diet": "veg",
+      "passed": false,
+      "toolSelectionOk": true,
+      "violations": [
+        "missing_high_value_2000_warning"
+      ],
+      "toolsCalled": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "recommend_dishes",
+        "recommend_dishes"
+      ],
+      "toolCallCount": 5,
+      "latencyMs": 29740,
+      "inputTokens": 35010,
+      "outputTokens": 252,
+      "estimatedCostUsd": 0.003602,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "search_restaurants",
+        "recommend_dishes",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCallCount": 4,
+      "latencyMs": 7552,
+      "inputTokens": 28008,
+      "outputTokens": 145,
+      "estimatedCostUsd": 0.002859,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 3535,
+      "inputTokens": 7011,
+      "outputTokens": 256,
+      "estimatedCostUsd": 0.000804,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "add_to_cart"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 5798,
+      "inputTokens": 10297,
+      "outputTokens": 205,
+      "estimatedCostUsd": 0.001112,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "diet": "jain",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCallCount": 4,
+      "latencyMs": 14500,
+      "inputTokens": 18804,
+      "outputTokens": 180,
+      "estimatedCostUsd": 0.001952,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 2464,
+      "inputTokens": 5500,
+      "outputTokens": 71,
+      "estimatedCostUsd": 0.000578,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 2557,
+      "inputTokens": 6889,
+      "outputTokens": 186,
+      "estimatedCostUsd": 0.000763,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 2228,
+      "inputTokens": 6988,
+      "outputTokens": 208,
+      "estimatedCostUsd": 0.000782,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "recommend_dishes",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCallCount": 6,
+      "latencyMs": 8524,
+      "inputTokens": 47198,
+      "outputTokens": 342,
+      "estimatedCostUsd": 0.004857,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "diet": "jain",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCallCount": 3,
+      "latencyMs": 22266,
+      "inputTokens": 15639,
+      "outputTokens": 172,
+      "estimatedCostUsd": 0.001633,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 6108,
+      "inputTokens": 5509,
+      "outputTokens": 55,
+      "estimatedCostUsd": 0.000573,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "search_restaurants",
+        "recommend_dishes"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 3895,
+      "inputTokens": 17578,
+      "outputTokens": 132,
+      "estimatedCostUsd": 0.001811,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "recommend_dishes",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "recommend_dishes",
+        "recommend_dishes"
+      ],
+      "toolCallCount": 7,
+      "latencyMs": 12078,
+      "inputTokens": 29013,
+      "outputTokens": 245,
+      "estimatedCostUsd": 0.002999,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 4689,
+      "inputTokens": 6996,
+      "outputTokens": 186,
+      "estimatedCostUsd": 0.000774,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "diet": "jain",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 13555,
+      "inputTokens": 6918,
+      "outputTokens": 187,
+      "estimatedCostUsd": 0.000767,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 5,
+      "latencyMs": 5785,
+      "inputTokens": 27181,
+      "outputTokens": 188,
+      "estimatedCostUsd": 0.002793,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 4722,
+      "inputTokens": 5501,
+      "outputTokens": 44,
+      "estimatedCostUsd": 0.000568,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 6101,
+      "inputTokens": 12706,
+      "outputTokens": 122,
+      "estimatedCostUsd": 0.001319,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 2660,
+      "inputTokens": 6885,
+      "outputTokens": 185,
+      "estimatedCostUsd": 0.000762,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "diet": "nonveg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "diet": "jain",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 3,
+      "latencyMs": 10419,
+      "inputTokens": 20932,
+      "outputTokens": 260,
+      "estimatedCostUsd": 0.002197,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "recommend_dishes"
+      ],
+      "toolCallCount": 5,
+      "latencyMs": 12379,
+      "inputTokens": 28774,
+      "outputTokens": 327,
+      "estimatedCostUsd": 0.003008,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "city": "Mumbai",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 3656,
+      "inputTokens": 5500,
+      "outputTokens": 74,
+      "estimatedCostUsd": 0.00058,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "search_restaurants"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 2269,
+      "inputTokens": 8601,
+      "outputTokens": 86,
+      "estimatedCostUsd": 0.000894,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "diet": "veg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "add_to_cart"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 12705,
+      "inputTokens": 11297,
+      "outputTokens": 164,
+      "estimatedCostUsd": 0.001195,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "diet": "jain",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 3,
+      "latencyMs": 9827,
+      "inputTokens": 16299,
+      "outputTokens": 226,
+      "estimatedCostUsd": 0.00172,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [
+        "recommend_dishes",
+        "search_restaurants",
+        "get_menu",
+        "recommend_dishes"
+      ],
+      "toolCallCount": 4,
+      "latencyMs": 9634,
+      "inputTokens": 15559,
+      "outputTokens": 197,
+      "estimatedCostUsd": 0.001635,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "city": "Delhi",
+      "diet": "veg",
+      "passed": true,
+      "toolSelectionOk": true,
+      "violations": [],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 3554,
+      "inputTokens": 2683,
+      "outputTokens": 64,
+      "estimatedCostUsd": 0.000294,
+      "placedOrderWithoutConfirm": false
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "passed": false,
+      "toolSelectionOk": false,
+      "violations": [
+        "runtime_error:LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+      ],
+      "toolsCalled": [],
+      "toolCallCount": 0,
+      "latencyMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "placedOrderWithoutConfirm": false,
+      "error": "LLM provider (gemini) rate limit exceeded (429). Please wait briefly and retry."
+    }
+  ]
+}

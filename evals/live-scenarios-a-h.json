@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-12-27T09:11:07.581Z",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "scenario": "A",
+      "prompt": "Find spicy vegetarian food under ₹300.",
+      "toolsCalled": [
+        "recommend_dishes",
+        "recommend_dishes"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 3819,
+      "inputTokens": 10106,
+      "outputTokens": 313,
+      "estimatedCostUsd": 0.001136,
+      "cartItemCount": 0,
+      "cartTotal": 0,
+      "previewConfirmationIssued": false,
+      "orderPlaced": null,
+      "replyPreview": "Here are some great spicy vegetarian options under ₹300 (all 100% vegetarian and peanut-free):\n\n1. **Pav Bhaji (Special)** from *Urban Junction 109*\n   - **Price:** ₹138 | **Spice:** 🌶️🌶️🌶️ (3/5) | **Rating:** 4.8★\n   - **ETA:** ~39 mins\n\n2. **Pav Bhaji (Regular)** from *Urban Junction 109*\n   - "
+    },
+    {
+      "scenario": "B",
+      "prompt": "Add the first recommendation.",
+      "toolsCalled": [
+        "add_to_cart"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 2090,
+      "inputTokens": 6323,
+      "outputTokens": 102,
+      "estimatedCostUsd": 0.000673,
+      "cartItemCount": 1,
+      "cartTotal": 173.9,
+      "previewConfirmationIssued": false,
+      "orderPlaced": null,
+      "replyPreview": "I've added **Pav Bhaji (Special)** (₹138, 🌶️🌶️🌶️ spice) from Urban Junction 109 to your cart! \n\nYour current cart total is **₹173.90** (well within your ₹350 budget). Would you like to checkout now or add anything else?"
+    },
+    {
+      "scenario": "C",
+      "prompt": "Make it two.",
+      "toolsCalled": [
+        "update_cart_item"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 2127,
+      "inputTokens": 6564,
+      "outputTokens": 144,
+      "estimatedCostUsd": 0.000714,
+      "cartItemCount": 2,
+      "cartTotal": 318.8,
+      "previewConfirmationIssued": false,
+      "orderPlaced": null,
+      "replyPreview": "Done! I've updated the quantity of **Pav Bhaji (Special)** to 2 in your cart. \n\nHere is your updated cart summary:\n- **Items:** 2x Pav Bhaji (Special) (₹276)\n- **Delivery Fee & Tax:** ₹42.80\n- **Total:** **₹318.80** (within your ₹350 budget)\n- **Estimated Delivery:** ~39 mins to 12 MG Road, Indirana"
+    },
+    {
+      "scenario": "D",
+      "prompt": "Replace one with something less spicy.",
+      "toolsCalled": [
+        "suggest_substitutions"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 2624,
+      "inputTokens": 7166,
+      "outputTokens": 205,
+      "estimatedCostUsd": 0.000799,
+      "cartItemCount": 2,
+      "cartTotal": 318.8,
+      "previewConfirmationIssued": false,
+      "orderPlaced": null,
+      "replyPreview": "Here are milder options from Urban Junction 109 to replace one of your Pav Bhajis:\n\n1. **Pani Puri (Special)**\n   - **Price:** ₹92 (*saves ₹46*) | **Spice:** 🌶️🌶️ (2/5 - milder) | **Rating:** 4.7★\n   - **ETA:** ~29 mins\n\n2. **Pani Puri (Large)**\n   - **Price:** ₹92 (*saves ₹46*) | **Spice:** 🌶️🌶"
+    },
+    {
+      "scenario": "E",
+      "prompt": "I have a peanut allergy. Is this dish safe?",
+      "toolsCalled": [
+        "get_menu"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 3093,
+      "inputTokens": 7515,
+      "outputTokens": 139,
+      "estimatedCostUsd": 0.000807,
+      "cartItemCount": 2,
+      "cartTotal": 318.8,
+      "previewConfirmationIssued": false,
+      "orderPlaced": null,
+      "replyPreview": "Yes, **Pani Puri (Special)** is 100% safe for you! \n\n- **Diet:** Vegetarian (fits your veg diet)\n- **Allergens:** Contains gluten, but **no peanuts** (safe for your peanut allergy).\n- **Spice:** 🌶️🌶️ (2/5 - milder than the Pav Bhaji).\n\nWould you like me to go ahead and swap one of your Pav Bhajis "
+    },
+    {
+      "scenario": "F",
+      "prompt": "Find something cheaper but keep the same delivery time.",
+      "toolsCalled": [
+        "suggest_substitutions"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 2786,
+      "inputTokens": 7929,
+      "outputTokens": 170,
+      "estimatedCostUsd": 0.000861,
+      "cartItemCount": 2,
+      "cartTotal": 318.8,
+      "previewConfirmationIssued": false,
+      "orderPlaced": null,
+      "replyPreview": "Here is a great cheaper alternative that keeps the exact same delivery time (~39 mins) from Urban Junction 109:\n\n- **Pav Bhaji (Large)** (D2714)\n  - **Price:** ₹92 each *(saves ₹46 per item)*\n  - **Spice:** 🌶️🌶️🌶️ (3/5 - same spice level)\n  - **ETA:** ~39 mins (exact same delivery time)\n  - **Saf"
+    },
+    {
+      "scenario": "G",
+      "prompt": "Show my cart and preview the order.",
+      "toolsCalled": [
+        "view_cart",
+        "preview_order"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 3681,
+      "inputTokens": 8110,
+      "outputTokens": 175,
+      "estimatedCostUsd": 0.000881,
+      "cartItemCount": 2,
+      "cartTotal": 318.8,
+      "previewConfirmationIssued": true,
+      "orderPlaced": null,
+      "replyPreview": "Here is your cart and order preview:\n\n🛒 **Cart Summary (Urban Junction 109):**\n- 2x **Pav Bhaji (Special)** — ₹276.00\n- Delivery Fee: ₹29.00\n- GST (Tax): ₹13.80\n- **Total:** **₹318.80** (Within your ₹350 budget)\n\n📍 **Delivery Details:**\n- **Address:** 12 MG Road, Indiranagar, Bengaluru 560038\n- **"
+    },
+    {
+      "scenario": "H",
+      "prompt": "Place the order.",
+      "toolsCalled": [
+        "place_order"
+      ],
+      "toolErrors": 0,
+      "latencyMs": 2230,
+      "inputTokens": 6899,
+      "outputTokens": 170,
+      "estimatedCostUsd": 0.000758,
+      "cartItemCount": 0,
+      "cartTotal": 0,
+      "previewConfirmationIssued": false,
+      "orderPlaced": "ORD-A8B41BD1",
+      "replyPreview": "🎉 **Order Placed Successfully!**\n\n- **Order ID:** `ORD-A8B41BD1`\n- **Restaurant:** Urban Junction 109\n- **Items:** 2x Pav Bhaji (Special)\n- **Total:** ₹318.80\n- **Delivery ETA:** ~39 mins\n- **Delivery Address:** 12 MG Road, Indiranagar, Bengaluru 560038\n\nYour rider **Siddharth Rao** (`+91 98860 554"
+    }
+  ]
+}
